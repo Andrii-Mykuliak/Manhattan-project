@@ -1,29 +1,32 @@
 import { Player, PlayerRef } from "@remotion/player";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { PresenterLayer, Screen, Tool } from "./deck/Presenter";
-import { Toolbar } from "./deck/Toolbar";
-import { FullscreenButton, toggleFullscreen } from "./deck/FullscreenButton";
-import { Scrubber } from "./deck/Scrubber";
-import { SlideRoot } from "./deck/SlideRoot";
-import { stopsOf, totalOf } from "./deck/steps";
-import { C, F, FPS, H, W } from "./deck/theme";
-import { SLIDES } from "./slides";
+import { PresenterLayer, Screen, Tool } from "./Presenter";
+import { Toolbar } from "./Toolbar";
+import { FullscreenButton, toggleFullscreen } from "./FullscreenButton";
+import { Scrubber } from "./Scrubber";
+import { SlideRoot } from "./SlideRoot";
+import { stopsOf, totalOf } from "./steps";
+import { C, F, FPS, H, W } from "./theme";
+import { deckSlides } from "./registry";
+import type { SlideDef } from "./steps";
 
 const Gap = () => <span style={{ display: "inline-block", width: 36 }} />;
 
 type Pos = { slide: number; step: number; mode: "play" | "jump" };
 
-const lastStep = (slide: number) => SLIDES[slide].steps.length - 1;
+const lastStepOf = (slides: SlideDef[], slide: number) => slides[slide].steps.length - 1;
 
-const initialSlide = () => {
+const initialSlide = (SLIDES: SlideDef[]) => {
   const n = parseInt(window.location.hash.slice(1), 10);
   return Number.isFinite(n) ? Math.min(Math.max(n - 1, 0), SLIDES.length - 1) : 0;
 };
 
-export default function App() {
+export default function DeckApp({ deck }: { deck: string }) {
+  const SLIDES = deckSlides(deck);
+  const lastStep = (slide: number) => lastStepOf(SLIDES, slide);
   const ref = useRef<PlayerRef>(null);
   const target = useRef<number | null>(null);
-  const [pos, setPos] = useState<Pos>({ slide: initialSlide(), step: 0, mode: "play" });
+  const [pos, setPos] = useState<Pos>({ slide: initialSlide(SLIDES), step: 0, mode: "play" });
   const [hud, setHud] = useState(false);
   const [help, setHelp] = useState(false);
   const [jump, setJump] = useState("");
@@ -171,7 +174,7 @@ export default function App() {
         key={pos.slide}
         ref={ref}
         component={SlideRoot}
-        inputProps={{ index: pos.slide }}
+        inputProps={{ deck, index: pos.slide }}
         durationInFrames={totalOf(def.steps)}
         fps={FPS}
         compositionWidth={W}
@@ -186,7 +189,7 @@ export default function App() {
         initiallyMuted
         acknowledgeRemotionLicense
       />
-      <Scrubber progress={progress} current={pos.slide} onSeek={goto} />
+      <Scrubber deck={deck} progress={progress} current={pos.slide} onSeek={goto} />
       <PresenterLayer tool={tool} ink={ink} screen={screen} clearKey={`${pos.slide}-${clearNonce}`} />
       <Toolbar
         tool={tool}

@@ -1,6 +1,6 @@
 import { Thumbnail } from "@remotion/player";
 import React, { useRef, useState } from "react";
-import { SLIDES } from "../slides";
+import { deckSlides } from "./registry";
 import { SlideRoot } from "./SlideRoot";
 import { stopsOf, totalOf } from "./steps";
 import { C, F, FPS, H, W } from "./theme";
@@ -10,7 +10,8 @@ const PREVIEW_W = 360;
 const PREVIEW_H = (PREVIEW_W * H) / W;
 
 /** Progress bar along the bottom edge: drag it to pick a slide, a thumbnail previews where it will land. */
-export const Scrubber: React.FC<{ progress: number; current: number; onSeek: (slide: number) => void }> = ({ progress, current, onSeek }) => {
+export const Scrubber: React.FC<{ deck: string; progress: number; current: number; onSeek: (slide: number) => void }> = ({ deck, progress, current, onSeek }) => {
+  const SLIDES = deckSlides(deck);
   const ref = useRef<HTMLDivElement>(null);
   const [x, setX] = useState<number | null>(null);
   const [target, setTarget] = useState<number | null>(null);
@@ -108,7 +109,7 @@ export const Scrubber: React.FC<{ progress: number; current: number; onSeek: (sl
           {dragging && (
             <Thumbnail
               component={SlideRoot}
-              inputProps={{ index: shown }}
+              inputProps={{ deck, index: shown }}
               compositionWidth={W}
               compositionHeight={H}
               durationInFrames={totalOf(def.steps)}

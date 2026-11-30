@@ -1,9 +1,9 @@
 import React from "react";
-import { SLIDES } from "../slides";
+import { deckSlides } from "./registry";
 import { startsOf, StepProvider } from "./steps";
 
-export const SlideRoot: React.FC<{ index: number; stops?: number[] }> = ({ index }) => {
-  const def = SLIDES[index];
+export const SlideRoot: React.FC<{ deck: string; index: number; stops?: number[] }> = ({ deck, index }) => {
+  const def = deckSlides(deck)[index];
   const Comp = def.C;
   return (
     <StepProvider value={startsOf(def.steps)}>

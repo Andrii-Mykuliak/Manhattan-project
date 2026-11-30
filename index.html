@@ -3,11 +3,99 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" href="./atom.svg" />
-    <title>Словники в C++</title>
+    <link rel="icon" type="image/svg+xml" href="/atom.svg" />
+    <title>Проєкт Манхеттен</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=PT+Serif:wght@400;700&family=IBM+Plex+Mono:wght@600&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --paper: #ebe2cb;
+        --paper2: #f9f5ea;
+        --line: #b4a585;
+        --text: #1f1c17;
+        --dim: #5b5245;
+        --red: #b0281f;
+        --blue: #1f4f7a;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: radial-gradient(ellipse at 46% 30%, var(--paper2) 0%, var(--paper) 60%, #e2d6b8 100%);
+        color: var(--text);
+        font-family: "PT Serif", Georgia, serif;
+      }
+      main { max-width: 880px; margin: 0 auto; padding: 72px 16px 48px; }
+      .stamp {
+        display: inline-block;
+        padding: 2px 12px 3px;
+        border: 2.5px solid var(--red);
+        color: var(--red);
+        font-family: Oswald, Impact, sans-serif;
+        font-weight: 600;
+        letter-spacing: 4px;
+        transform: rotate(-1.2deg);
+      }
+      h1 {
+        margin: 28px 0 6px;
+        font-family: Oswald, Impact, sans-serif;
+        font-weight: 700;
+        font-size: clamp(44px, 9vw, 88px);
+        line-height: 1;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+      }
+      .rule { border-top: 3.5px solid var(--text); border-bottom: 1.2px solid var(--text); height: 5px; margin: 18px 0 32px; }
+      .lead { font-size: 21px; font-weight: 700; color: var(--dim); margin: 0 0 28px; }
+      a.card {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        margin-bottom: 18px;
+        padding: 20px 24px;
+        background: linear-gradient(180deg, var(--paper2), #f4eedd);
+        border: 1.5px solid var(--line);
+        border-left: 8px solid var(--c);
+        box-shadow: 3px 4px 0 rgba(70, 50, 20, 0.13);
+        color: inherit;
+        text-decoration: none;
+        transition: transform 0.15s;
+      }
+      a.card:hover { transform: translateX(6px); }
+      .num {
+        flex-shrink: 0;
+        width: 58px;
+        height: 58px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 3px solid var(--c);
+        color: var(--c);
+        font-family: Oswald, Impact, sans-serif;
+        font-weight: 600;
+        font-size: 28px;
+      }
+      .name { font-size: 28px; font-weight: 700; }
+      .sub { font-family: "IBM Plex Mono", monospace; font-weight: 600; font-size: 16px; color: var(--dim); margin-top: 4px; }
+      footer { margin-top: 40px; font-family: "IBM Plex Mono", monospace; font-weight: 600; font-size: 14px; letter-spacing: 3px; color: #8e846f; }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <main>
+      <span class="stamp">ПРОЄКТ МАНХЕТТЕН</span>
+      <h1>Мініуроки C++</h1>
+      <div class="rule"></div>
+      <p class="lead">Короткі лекції з анімованими прикладами для 1 курсу.</p>
+      <a class="card" href="maps/" style="--c: var(--red)">
+        <span class="num">01</span>
+        <span><div class="name">Словники в C++</div><div class="sub">std::unordered_map та інші асоціативні контейнери</div></span>
+      </a>
+      <a class="card" href="classes/" style="--c: var(--blue)">
+        <span class="num">02</span>
+        <span><div class="name">Класи в C++</div><div class="sub">клас і об'єкт, інкапсуляція, конструктор і деструктор</div></span>
+      </a>
+      <footer>ДЛЯ НАВЧАЛЬНОГО КОРИСТУВАННЯ</footer>
+    </main>
   </body>
 </html>

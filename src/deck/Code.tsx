@@ -11,8 +11,8 @@ export type Lang = "cpp" | "plain";
 const LANGS: Record<Lang, { comment: string; kw: string; ident: string; str: string }> = {
   cpp: {
     comment: String.raw`//.*$`,
-    kw: "auto|const|for|if|else|int|bool|char|void|return|while|using|true|false|nullptr|struct",
-    ident: String.raw`#include\s*<\w+>|\bstd\b|\b(?:unordered_map|unordered_multimap|multimap|map|flat_map|string|cout|cin|pair|out_of_range|ios|iterator)\b|\b[a-z_]\w*(?=\()`,
+    kw: "auto|const|for|if|else|int|bool|char|void|return|while|using|true|false|nullptr|struct|class|public|private|this|double|sizeof",
+    ident: String.raw`#include\s*<\w+>|\bstd\b|\b(?:unordered_map|unordered_multimap|multimap|map|flat_map|string|cout|cin|pair|out_of_range|ios|iterator|Account|Point|Lamp|Counter|Rectangle|Sample|Probe)\b|\b[a-z_]\w*(?=\()`,
     str: String.raw`"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)'`,
   },
   plain: { comment: "(?!)", kw: "(?!)", ident: "(?!)", str: "(?!)" },
@@ -21,7 +21,7 @@ const LANGS: Record<Lang, { comment: string; kw: string; ident: string; str: str
 const TOKS = Object.fromEntries(
   (Object.keys(LANGS) as Lang[]).map((l) => {
     const d = LANGS[l];
-    const ops = l === "plain" ? "(?!)" : String.raw`->|::|==|!=|>=|<=|\+\+|\+=|<<|>>|[=+*<>.,()[\]{}!;:?|&-]`;
+    const ops = l === "plain" ? "(?!)" : String.raw`->|::|==|!=|>=|<=|\+\+|\+=|-=|<<|>>|[=+*<>.,()[\]{}!;:?|&~%-]`;
     return [
       l,
       new RegExp(String.raw`(${d.comment})|(${d.str})|(\b\d+(?:\.\d+)?\b)|(?<![\w-])(${d.kw})(?![\w-])|(${d.ident})|(${ops})`, "gm"),

@@ -1,13 +1,13 @@
-// Render a PNG of every step's final frame: node scripts/shots.mjs <outDir> [slideNumbers...]
+// Render a PNG of every step's final frame: node scripts/shots.mjs <outDir> <deck> [slideNumbers...]
 import { bundle } from "@remotion/bundler";
 import { renderStill, selectComposition, getCompositions } from "@remotion/renderer";
 import path from "node:path";
 import fs from "node:fs";
 
-const [outDir = "out/shots", ...only] = process.argv.slice(2);
+const [outDir = "out/shots", deck = "classes", ...only] = process.argv.slice(2);
 fs.mkdirSync(outDir, { recursive: true });
 const serveUrl = await bundle({ entryPoint: path.resolve("src/remotion/index.ts") });
-const comps = await getCompositions(serveUrl, { inputProps: {} });
+const comps = (await getCompositions(serveUrl, { inputProps: {} })).filter((c) => c.id.startsWith(`${deck}-`));
 for (const [i, c] of comps.entries()) {
   const n = i + 1;
   if (only.length && !only.includes(String(n))) continue;
